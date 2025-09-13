@@ -1,0 +1,13 @@
+{
+  "realtime_rsi": 28.9888,
+  "last_updated": "2025-08-25T17:54:58.871445",
+  "realtime_volume_change": 1.0,
+  "realtime_sell_rsi_base": 75.05,
+  "realtime_sell_rsi_correction": 1.5,
+  "realtime_sell_rsi_threshold": 76.55,
+  "realtime_buy_rsi_base": 25.0,
+  "realtime_buy_rsi_correction": -1.25,
+  "realtime_buy_rsi_threshold": 23.75,
+  "realtime_price": 0.1792,
+  "realtime_volume": 2690632.0
+}

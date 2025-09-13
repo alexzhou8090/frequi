@@ -50,6 +50,7 @@ export default defineConfig({
       '@': resolve(__dirname, 'src'),
     },
   },
+  publicDir: 'public',
   build: {
     chunkSizeWarningLimit: 700, // Default is 500
     sourcemap: true,
@@ -59,6 +60,26 @@ export default defineConfig({
       '/api': {
         target: 'http://127.0.0.1:8080',
         changeOrigin: true,
+      },
+      // 本地文件代理配置
+      '/localfiles': {
+        target: 'http://113.250.184.196:9082/',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/localfiles/, '')
+      },
+      // 远程数据代理配置 - 解决CORS跨域问题
+      '/remote-data': {
+        target: 'http://113.250.184.196:9082',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/remote-data/, ''),
+        configure: (proxy) => {
+          proxy.on('proxyReq', (proxyReq, req, res) => {
+            console.log('🌐 代理请求:', req.method, req.url, '-> http://113.250.184.196:9082' + req.url.replace('/remote-data', ''));
+          });
+          proxy.on('proxyRes', (proxyRes, req, res) => {
+            console.log('✅ 代理响应:', proxyRes.statusCode, req.url);
+          });
+        }
       },
     },
     host: '127.0.0.1',

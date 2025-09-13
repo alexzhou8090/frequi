@@ -19,25 +19,25 @@ const profitItems = computed(() => {
   return [
     {
       metric: 'ROI closed trades',
-      value: profit.value.profit_closed_coin
+      value: profit.value?.profit_closed_coin
         ? `${formatPriceCurrency(
             profit.value.profit_closed_coin,
             props.stakeCurrency,
             props.stakeCurrencyDecimals,
-          )} (${formatPercent(profit.value.profit_closed_ratio_mean, 2)})`
+          )} (${formatPercent(profit.value?.profit_closed_ratio_mean, 2)})`
         : 'N/A',
-      // (&sum; ${formatPercent(profit.value.profit_closed_ratio_sum,  2,)})`
+      // (&sum; ${formatPercent(profit.value?.profit_closed_ratio_sum,  2,)})`
     },
     {
       metric: 'ROI all trades',
-      value: profit.value.profit_all_coin
+      value: profit.value?.profit_all_coin
         ? `${formatPriceCurrency(
             profit.value.profit_all_coin,
             props.stakeCurrency,
             props.stakeCurrencyDecimals,
-          )} (${formatPercent(profit.value.profit_all_ratio_mean, 2)})`
+          )} (${formatPercent(profit.value?.profit_all_ratio_mean, 2)})`
         : 'N/A',
-      //  (&sum; ${formatPercent(profit.value.profit_all_ratio_sum,2,)})`
+      //  (&sum; ${formatPercent(profit.value?.profit_all_ratio_sum,2,)})`
     },
 
     {
@@ -69,8 +69,8 @@ const profitItems = computed(() => {
     },
     {
       metric: 'Expectancy (ratio)',
-      value: `${profit.value.expectancy ? profit.value.expectancy.toFixed(2) : 'N/A'} (${
-        profit.value.expectancy_ratio ? profit.value.expectancy_ratio.toFixed(2) : 'N/A'
+      value: `${profit.value?.expectancy ? profit.value.expectancy.toFixed(2) : 'N/A'} (${
+        profit.value?.expectancy_ratio ? profit.value.expectancy_ratio.toFixed(2) : 'N/A'
       })`,
     },
     {
@@ -93,7 +93,7 @@ const profitItems = computed(() => {
     },
     {
       metric: 'Profit factor',
-      value: `${profit.value.profit_factor ? profit.value.profit_factor.toFixed(2) : 'N/A'}`,
+      value: `${profit.value?.profit_factor ? profit.value.profit_factor.toFixed(2) : 'N/A'}`,
     },
     {
       metric: 'Max Drawdown',

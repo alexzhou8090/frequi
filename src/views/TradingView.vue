@@ -89,9 +89,15 @@ function refreshOHLCV(pair: string, columns: string[]) {
           <div class="mt-1 flex justify-center">
             <BotControls class="mt-1 mb-2" />
           </div>
-          <Tabs value="0" scrollable lazy>
+          <Tabs value="0" scrollable>
             <TabList>
               <Tab value="0" severity="secondary">
+                <div title="Strategy Monitor">
+                  <span v-if="settingsStore.multiPaneButtonsShowText" class="ms-1">策略监控</span>
+                  <i-mdi-chart-timeline-variant v-else />
+                </div>
+              </Tab>
+              <Tab value="1" severity="secondary">
                 <div title="Pairs combined">
                   <span v-if="settingsStore.multiPaneButtonsShowText" class="ms-1"
                     >Pairs combined</span
@@ -99,13 +105,13 @@ function refreshOHLCV(pair: string, columns: string[]) {
                   <i-mdi-view-list v-else />
                 </div>
               </Tab>
-              <Tab value="1" severity="secondary">
+              <Tab value="2" severity="secondary">
                 <div title="General">
                   <span v-if="settingsStore.multiPaneButtonsShowText" class="ms-1">General</span>
                   <i-mdi-information v-else />
                 </div>
               </Tab>
-              <Tab value="2" severity="secondary">
+              <Tab value="3" severity="secondary">
                 <div title="Performance">
                   <span v-if="settingsStore.multiPaneButtonsShowText" class="ms-1"
                     >Performance</span
@@ -113,13 +119,13 @@ function refreshOHLCV(pair: string, columns: string[]) {
                   <i-mdi-chart-line v-else />
                 </div>
               </Tab>
-              <Tab value="3" severity="secondary">
+              <Tab value="4" severity="secondary">
                 <div title="Balance">
                   <span v-if="settingsStore.multiPaneButtonsShowText" class="ms-1">Balance</span>
                   <i-mdi-bank v-else />
                 </div>
               </Tab>
-              <Tab value="4" severity="secondary">
+              <Tab value="5" severity="secondary">
                 <div title="Time Breakdown">
                   <span v-if="settingsStore.multiPaneButtonsShowText" class="ms-1"
                     >Time Breakdown</span
@@ -127,13 +133,13 @@ function refreshOHLCV(pair: string, columns: string[]) {
                   <i-mdi-folder-clock v-else />
                 </div>
               </Tab>
-              <Tab value="5" severity="secondary">
+              <Tab value="6" severity="secondary">
                 <div title="Pairlist">
                   <span v-if="settingsStore.multiPaneButtonsShowText" class="ms-1">Pairlist</span>
                   <i-mdi-format-list-group v-else />
                 </div>
               </Tab>
-              <Tab value="6" severity="secondary">
+              <Tab value="7" severity="secondary">
                 <div title="Pair Locks">
                   <span v-if="settingsStore.multiPaneButtonsShowText" class="ms-1">Pair Locks</span>
                   <i-mdi-lock-alert v-else />
@@ -142,29 +148,32 @@ function refreshOHLCV(pair: string, columns: string[]) {
             </TabList>
             <TabPanels>
               <TabPanel value="0">
+                <RSIMACDV15StrategyMonitorPanel />
+              </TabPanel>
+              <TabPanel value="1">
                 <PairSummary
                   :pairlist="botStore.activeBot.whitelist"
                   :current-locks="botStore.activeBot.activeLocks"
                   :trades="botStore.activeBot.openTrades"
                 />
               </TabPanel>
-              <TabPanel value="1">
+              <TabPanel value="2">
                 <BotStatus />
               </TabPanel>
-              <TabPanel value="2" lazy>
+              <TabPanel value="3" lazy>
                 <BotPerformance />
               </TabPanel>
-              <TabPanel value="3" lazy>
+              <TabPanel value="4" lazy>
                 <BotBalance />
               </TabPanel>
-              <TabPanel value="4" lazy>
+              <TabPanel value="5" lazy>
                 <PeriodBreakdown />
               </TabPanel>
 
-              <TabPanel value="5" lazy>
+              <TabPanel value="6" lazy>
                 <PairListLive />
               </TabPanel>
-              <TabPanel value="6" lazy>
+              <TabPanel value="7" lazy>
                 <PairLockList />
               </TabPanel>
             </TabPanels>
